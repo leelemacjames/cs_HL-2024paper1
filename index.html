@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB Computer Science HL Paper 1 – Question and Answer Reveal</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #d1d5db;
+      --blue: #2563eb;
+      --green: #0f766e;
+      --amber: #b45309;
+      --red: #dc2626;
+      --soft: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 24px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+    }
+    .sub {
+      color: var(--muted);
+      max-width: 1100px;
+      line-height: 1.45;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button, input, select {
+      font: inherit;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      background: var(--blue);
+      color: white;
+    }
+    button.secondary { background: var(--green); }
+    button.warn { background: var(--amber); }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    aside {
+      position: sticky;
+      top: 160px;
+      align-self: start;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    aside h2 {
+      margin-top: 0;
+      font-size: 1.05rem;
+    }
+    aside a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      background: #f9fafb;
+    }
+    aside a:hover {
+      background: var(--soft);
+    }
+    .meta {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    main {
+      display: grid;
+      gap: 18px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .section-title h2 {
+      margin: 0;
+    }
+    .question-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      background: #fcfdff;
+    }
+    .qhead {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .qid {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .marks {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .question-text {
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+    .answer {
+      margin-top: 12px;
+      border-top: 1px dashed var(--line);
+      padding-top: 12px;
+      display: none;
+      line-height: 1.55;
+    }
+    .answer.visible { display: block; }
+    .answer h4 {
+      margin: 0 0 8px;
+      color: var(--green);
+    }
+    .answer ul {
+      margin: 8px 0 0 20px;
+      padding: 0;
+    }
+    .answer li { margin: 6px 0; }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .toggle-btn {
+      background: var(--green);
+      padding: 8px 12px;
+      font-size: 0.95rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .mini {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+    }
+    .logic {
+      font-family: "Courier New", monospace;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      padding: 10px 12px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .searchbox {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      width: min(360px, 100%);
+    }
+    .hidden-by-search { display: none !important; }
+    .note {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+    .foot {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      header, aside, .toolbar, .row { display: none !important; }
+      body { background: white; }
+      .layout { display: block; padding: 0; }
+      section, .question-card {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .answer { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>IB Computer Science HL Paper 1 – Question and Answer Reveal</h1>
+    <div class="sub">
+      Interactive HTML built from the attached May 2024 Higher Level Paper 1 and its markscheme. Click each reveal button to show the markscheme answer points, or reveal everything for revision or printing.
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" class="searchbox" type="text" placeholder="Search by topic, term, or question number…" oninput="filterQuestions()" />
+      <button onclick="revealAll(true)">Reveal all answers</button>
+      <button class="secondary" onclick="revealAll(false)">Hide all answers</button>
+      <button class="warn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <h2>Jump to</h2>
+      <a href="#section-a">Section A</a>
+      <a href="#section-b">Section B</a>
+      <div class="meta">
+        <strong>Paper:</strong> May 2024, HL Paper 1<br>
+        <strong>Structure:</strong> Section A and Section B<br>
+        <strong>Use:</strong> self-testing, lesson review, printable revision pack
+      </div>
+    </aside>
+
+    <main>
+      <section id="section-a">
+        <div class="section-title">
+          <h2>Section A</h2>
+          <div class="marks">Questions 1–11</div>
+        </div>
+
+        <div class="question-card" data-search="1 saas benefit drawback software as a service">
+          <div class="qhead"><div class="qid">1(a) SaaS benefit</div><div class="marks">[1]</div></div>
+          <div class="question-text">State one benefit of using software-as-a-service (SaaS).</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Accepted answer points</h4>
+            <ul>
+              <li>Easily deployable / can be implemented on demand.</li>
+              <li>Cost effective / pay-as-you-go / flexible subscription model.</li>
+              <li>Accessible anywhere / anytime / from any device.</li>
+              <li>Reduced hardware, maintenance, staffing, or installation costs.</li>
+              <li>Scalable: subscription can increase or decrease quickly.</li>
+              <li>Updates handled by the supplier.</li>
+              <li>Same software version for all users / easier collaboration.</li>
+              <li>Improved security / easier administration / provider technical support.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="1 saas drawback software as a service">
+          <div class="qhead"><div class="qid">1(b) SaaS drawback</div><div class="marks">[1]</div></div>
+          <div class="question-text">State one drawback of using software-as-a-service (SaaS).</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Accepted answer points</h4>
+            <ul>
+              <li>Confidentiality concerns if customer data is stored on supplier hardware.</li>
+              <li>Stability / latency / dependence on good internet connection.</li>
+              <li>Risk if the provider shuts down or goes bankrupt.</li>
+              <li>Loss of direct control over critical business functions or data.</li>
+              <li>Possible data loss or corruption if service quality is poor.</li>
+              <li>Limited customization or interoperability issues.</li>
+              <li>Higher security risk from attacks or interception.</li>
+              <li>Slow support response / time zone issues / can become costly long-term.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="2 user acceptance testing purpose uat">
+          <div class="qhead"><div class="qid">2. User acceptance testing</div><div class="marks">[2]</div></div>
+          <div class="question-text">Describe the purpose of user acceptance testing.</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Markscheme points</h4>
+            <ul>
+              <li>Checks that the software meets specifications, user requirements, or intended functions.</li>
+              <li>Done before release / before moving into production.</li>
+              <li>Acts as a quality check.</li>
+              <li>Helps identify problems and defects through user feedback.</li>
+              <li>Allows bug fixes or modifications to be made more cost-effectively.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="3 peripheral definition">
+          <div class="qhead"><div class="qid">3. Peripheral</div><div class="marks">[1]</div></div>
+          <div class="question-text">Define the term peripheral.</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Accepted definitions</h4>
+            <ul>
+              <li>A hardware device connected to / external to / attached to a computer.</li>
+              <li>A device used for input, output, or storage that is external or attached to a computer.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="4 usability issues cell phone mobile phone">
+          <div class="qhead"><div class="qid">4. Cell phone usability issues</div><div class="marks">[2]</div></div>
+          <div class="question-text">State two usability issues that could occur when using a cell phone (mobile phone).</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Possible issues</h4>
+            <ul>
+              <li>Very small text / poor readability.</li>
+              <li>Very small functional elements / difficult navigation.</li>
+              <li>Screen clutter.</li>
+              <li>Low contrast / poor colour choices.</li>
+              <li>Small screen / hard to use in poor light.</li>
+              <li>Small keys / touch keys with no tactile feedback.</li>
+              <li>Battery life issues.</li>
+              <li>Unresponsive gestures / too many clicks.</li>
+              <li>Limited storage or RAM.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="5 accessibility improve users methods">
+          <div class="qhead"><div class="qid">5. Accessibility methods</div><div class="marks">[2]</div></div>
+          <div class="question-text">Identify two methods that can be used to improve the accessibility of a computer system for users.</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Possible methods</h4>
+            <ul>
+              <li>Touch screen.</li>
+              <li>Voice recognition.</li>
+              <li>Braille keyboards.</li>
+              <li>Text-to-speech / screen readers.</li>
+              <li>Hotkeys.</li>
+              <li>Larger screens or larger text options.</li>
+              <li>Larger or less sensitive touchpads.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="6 memory data register mdr purpose">
+          <div class="qhead"><div class="qid">6. Memory Data Register (MDR)</div><div class="marks">[2]</div></div>
+          <div class="question-text">Outline the purpose of the memory data register (MDR).</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Markscheme points</h4>
+            <ul>
+              <li>Temporarily holds data or instructions.</li>
+              <li>Holds data being transferred to or from main memory / RAM.</li>
+              <li>Uses the address supplied from the MAR.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="7 binary hexadecimal denary 37 10011110">
+          <div class="qhead"><div class="qid">7(a) Binary equivalent of 37</div><div class="marks">[1]</div></div>
+          <div class="question-text">State the binary equivalent of the denary number 37.</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer visible"><h4>Answer</h4><div class="logic">00100101  (also acceptable: 100101 or 0100101)</div></div>
+        </div>
+
+        <div class="question-card" data-search="7 hexadecimal binary 10011110 9E">
+          <div class="qhead"><div class="qid">7(b) Hexadecimal equivalent</div><div class="marks">[1]</div></div>
+          <div class="question-text">State the hexadecimal equivalent of the binary number 10011110.</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Hide answer</button></div>
+          <div class="answer visible"><h4>Answer</h4><div class="logic">9E</div></div>
+        </div>
+
+        <div class="question-card" data-search="8 applications of a stack">
+          <div class="qhead"><div class="qid">8. Applications of a stack</div><div class="marks">[2]</div></div>
+          <div class="question-text">Identify two applications of a stack.</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Possible applications</h4>
+            <ul>
+              <li>Recursive processes.</li>
+              <li>Return addresses / function calls.</li>
+              <li>Expression evaluation / conversion.</li>
+              <li>String reversal.</li>
+              <li>Interrupt handling.</li>
+              <li>Undo / redo.</li>
+              <li>Backwards navigation in a web browser.</li>
+              <li>Backtracking algorithms.</li>
+              <li>Depth-first search.</li>
+              <li>Reversing a queue.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="9 operating system resource management techniques">
+          <div class="qhead"><div class="qid">9. OS resource management techniques</div><div class="marks">[4]</div></div>
+          <div class="question-text">Outline two operating system resource management techniques.</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Any two with description</h4>
+            <ul>
+              <li><strong>Scheduling:</strong> selecting a process from the ready queue and allocating CPU time.</li>
+              <li><strong>Time slicing:</strong> allocating fractions of time so programs appear to run simultaneously.</li>
+              <li><strong>Multitasking:</strong> allowing more than one task or application at once.</li>
+              <li><strong>Virtual memory:</strong> using part of secondary storage as if it were primary storage.</li>
+              <li><strong>Paging:</strong> swapping equal-sized pages between secondary and primary storage as needed.</li>
+              <li><strong>Interrupts:</strong> signals that cause the processor to stop the current task and handle another.</li>
+              <li><strong>Polling:</strong> repeatedly checking devices to see if the CPU is needed.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="10 washing machine sensor">
+          <div class="qhead"><div class="qid">10. Other washing machine sensor</div><div class="marks">[2]</div></div>
+          <div class="question-text">A temperature sensor is used in an automatic washing machine to help maintain the temperature of the water.
+
+Outline the use of one other type of sensor used in an automatic washing machine.</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Any valid sensor + use</h4>
+            <ul>
+              <li><strong>Water level / ultrasonic sensor:</strong> switches water supply on/off or checks enough water is present.</li>
+              <li><strong>Proximity sensor:</strong> ensures door is closed before the cycle starts.</li>
+              <li><strong>Vibration sensor:</strong> stops the drum spinning if the load is unbalanced.</li>
+              <li><strong>Rotation speed sensor:</strong> checks the drum turns at the right speed.</li>
+              <li><strong>Load / weight sensor:</strong> adjusts washing settings to the laundry mass.</li>
+              <li><strong>Pressure sensor:</strong> monitors water pressure or water level.</li>
+              <li><strong>Moisture sensor:</strong> controls auto-dry cycles.</li>
+              <li><strong>Dirt sensor:</strong> detects soil or detergent levels and adjusts the cycle.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="11 feedback sensor microprocessor room temperature">
+          <div class="qhead"><div class="qid">11. Feedback in temperature control</div><div class="marks">[4]</div></div>
+          <div class="question-text">Describe the role of feedback in a system that uses sensors and a microprocessor to control the temperature of a room.</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>Markscheme sequence</h4>
+            <ul>
+              <li>Input comes from sensors, such as a temperature sensor.</li>
+              <li>The sensor readings are digitised and sent to the microprocessor.</li>
+              <li>The microprocessor compares the readings with stored target values.</li>
+              <li>It calculates the needed adjustment for heating or cooling.</li>
+              <li>The difference / error value is fed back into the system.</li>
+              <li>The process repeats continuously while the system is on.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-b">
+        <div class="section-title">
+          <h2>Section B</h2>
+          <div class="marks">Questions 12–16</div>
+        </div>
+
+        <div class="question-card" data-search="12 fibre optic wireless encryption packet switching vpn">
+          <div class="qhead"><div class="qid">12. Networks</div><div class="marks">[15]</div></div>
+          <div class="question-text">(a)(i) Identify two characteristics of fibre optic cables as a transmission medium. [2]
+(a)(ii) Identify two characteristics of wireless transmission. [2]
+(b) Describe how encryption is used to protect data during transmission. [3]
+(c) Explain how data is transmitted using packet switching. [5]
+(d) Explain one social implication of changes to working patterns due to the use of a virtual private network (VPN). [3]</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>12(a)(i) Fibre optic characteristics</h4>
+            <ul>
+              <li>Very fast transmission / very high bandwidth.</li>
+              <li>Transfers data as pulses of light through glass or plastic fibre.</li>
+              <li>Immune to electromagnetic interference / noise / moisture.</li>
+              <li>High security.</li>
+              <li>Can transmit over long distances before repeaters are needed.</li>
+              <li>Long lifespan / thin / lightweight / flexible.</li>
+              <li>Can be expensive or harder to install.</li>
+            </ul>
+            <h4>12(a)(ii) Wireless characteristics</h4>
+            <ul>
+              <li>Uses radio / electromagnetic waves.</li>
+              <li>Speed may be limited.</li>
+              <li>Range and reliability affected by obstacles, distance, and users.</li>
+              <li>Cheaper and easier to install / scale.</li>
+              <li>Allows mobility.</li>
+              <li>Can be less secure without encryption.</li>
+            </ul>
+            <h4>12(b) Encryption</h4>
+            <ul>
+              <li>Plain text is changed into cipher text using an encryption algorithm and key.</li>
+              <li>If intercepted, the data cannot be understood.</li>
+              <li>The receiver decrypts it using a decryption key.</li>
+            </ul>
+            <h4>12(c) Packet switching</h4>
+            <ul>
+              <li>Data is split into fixed-size chunks / packets.</li>
+              <li>Each packet contains header, payload, and trailer.</li>
+              <li>Packets include items such as source, destination, number, protocol, checksum, CRC.</li>
+              <li>Each packet is sent individually and may take different routes.</li>
+              <li>If a route fails, packets can be re-routed.</li>
+              <li>Packets may arrive out of order.</li>
+              <li>They are reassembled at the destination and missing packets can be resent.</li>
+            </ul>
+            <h4>12(d) Social implication of VPN-driven work changes</h4>
+            <ul>
+              <li>Possible improved work/life balance due to home working and less travel.</li>
+              <li>Possible worse work/life balance due to higher expectations and pressure to stay available.</li>
+              <li>Possible reduced collaboration / isolation / mental health impact when remote working.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="13 logic nor boolean operator car logic diagram pseudocode">
+          <div class="qhead"><div class="qid">13. Logic and control</div><div class="marks">[15]</div></div>
+          <div class="question-text">(a) Define the nor Boolean operator. [1]
+(b) Construct a logic diagram with inputs A, B, and C and output Z. [4]
+(c) State the rules for input D regarding rear obstruction. [2]
+(d) Determine the value of the Boolean expression. [2]
+(e) Construct the algorithm in pseudocode. [6]</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>13(a) NOR</h4>
+            <ul>
+              <li>Outputs 1 if and only if all inputs are 0.</li>
+            </ul>
+            <div class="logic">A B Z
+0 0 1
+0 1 0
+1 0 0
+1 1 0</div>
+            <h4>13(b) Logic expression</h4>
+            <div class="logic">Z = A′·B + C′</div>
+            <div class="mini">To earn full marks, the diagram must show NOT on A, NOT on C, an AND combining A′ and B, and an OR combining that result with C′.</div>
+            <h4>13(c) Rules for D</h4>
+            <ul>
+              <li>D = 0: obstruction is less than 3 metres from the rear of the car.</li>
+              <li>D = 1: obstruction is 3 or more metres from the rear / no obstructions within 3 metres.</li>
+            </ul>
+            <h4>13(d) Boolean evaluation</h4>
+            <div class="logic">Given F = 5, S = 30, T = true
+F &gt;= 25 AND S &gt;= 10 AND S &lt;= 130 AND T = true
+5 &gt;= 25 AND 30 &gt;= 10 AND 30 &lt;= 130 AND true
+false AND true AND true AND true
+false</div>
+            <h4>13(e) One valid pseudocode structure</h4>
+            <div class="logic">FLAG = true
+loop while FLAG
+  input D
+  input S
+  if D &lt; 20 OR S &gt; 130 then
+    output "ALARM!!"
+  end if
+  if S = 0 then
+    FLAG = false
+  end if
+end loop</div>
+            <div class="mini">Alternative form also accepted: input speed before the loop, then continue while S &gt; 0.</div>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="14 data loss migration storage tablet desktop hotel">
+          <div class="qhead"><div class="qid">14. Data loss, migration, storage, and networking</div><div class="marks">[15]</div></div>
+          <div class="question-text">(a) State two causes of data loss. [2]
+(b) Outline one consequence of losing reservations data. [2]
+(c) Describe one prevention method. [2]
+(d) Outline one migration problem. [2]
+(e) Compare and contrast tablet and desktop storage. [3]
+(f)(i) Identify one other hardware resource. [1]
+(f)(ii) Explain why desktop and tablet network connectivity differ. [3]</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>14(a) Causes of data loss</h4>
+            <ul>
+              <li>Malware / hacking.</li>
+              <li>Natural disasters.</li>
+              <li>Accidental loss / human error.</li>
+              <li>Hardware or power failure.</li>
+              <li>Transmission errors / poor backup / software failure.</li>
+            </ul>
+            <h4>14(b) Consequence</h4>
+            <ul>
+              <li>Customers may arrive unexpectedly / overbooking may occur.</li>
+              <li>This can cause loss of money, reputation, or planning difficulties.</li>
+              <li>The hotel may be unable to contact customers if details are also lost.</li>
+            </ul>
+            <h4>14(c) Prevention</h4>
+            <ul>
+              <li>Regular backups stored securely and separately.</li>
+              <li>Failover / redundant systems.</li>
+              <li>Offsite or cloud storage.</li>
+              <li>Firewalls / anti-malware / antivirus.</li>
+              <li>Staff training to reduce human error.</li>
+            </ul>
+            <h4>14(d) Migration problem</h4>
+            <ul>
+              <li>Data loss, corruption, or failed transfer due to incompatible formats or structures.</li>
+              <li>Data inconsistency from differing conventions such as date, currency, or time formats.</li>
+              <li>Security risks during transfer.</li>
+            </ul>
+            <h4>14(e) Compare and contrast storage</h4>
+            <ul>
+              <li>Tablets usually have lower storage capacity than desktops.</li>
+              <li>Tablet storage is smaller and more compact for portability.</li>
+              <li>Desktops are usually easier to upgrade.</li>
+              <li>In both, secondary storage is slower than primary storage.</li>
+              <li>In both, primary memory can be volatile and secondary memory is non-volatile.</li>
+            </ul>
+            <h4>14(f)(i) Other hardware resource</h4>
+            <ul>
+              <li>Examples: processor, graphics processor, cache, screen, NIC, USB port, sound processor.</li>
+            </ul>
+            <h4>14(f)(ii) Connectivity</h4>
+            <ul>
+              <li>Desktops often use wired Ethernet.</li>
+              <li>Tablets usually use wireless connections.</li>
+              <li>Desktops may achieve higher speeds via wired links.</li>
+              <li>Tablets are more portable and flexible in where they connect.</li>
+              <li>Tablet connections are more affected by distance, obstacles, and contention.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="15 linked list binary tree dynamic data structures">
+          <div class="qhead"><div class="qid">15. Dynamic data structures</div><div class="marks">[15]</div></div>
+          <div class="question-text">(a)(i) Outline one benefit of using dynamic data structures. [2]
+(a)(ii) Outline one drawback. [2]
+(b) Describe the steps to find and delete node 19 from a linked list. [5]
+(c) Describe the structure of a node in a binary tree. [2]
+(d)(i) Sketch the resulting binary tree. [3]
+(d)(ii) State all the leaf nodes. [1]</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>15(a)(i) Benefit</h4>
+            <ul>
+              <li>Efficient memory usage because memory is allocated only as needed.</li>
+              <li>No need to predefine size; structure can grow or shrink.</li>
+              <li>Efficient insertion and deletion using pointer changes.</li>
+            </ul>
+            <h4>15(a)(ii) Drawback</h4>
+            <ul>
+              <li>Risk of overflow or underflow.</li>
+              <li>Harder to program and track memory locations.</li>
+              <li>Potential memory leaks.</li>
+              <li>Possible crashes or vulnerabilities from bad pointer use.</li>
+              <li>Extra memory needed for pointers.</li>
+              <li>Can be slower to traverse.</li>
+            </ul>
+            <h4>15(b) Delete node 19</h4>
+            <div class="logic">1. Set current pointer to head.
+2. Compare current data with 19.
+3. If not 19, store current in previous.
+4. Move current to next node.
+5. Repeat until 19 is found (or end of list).
+6. Change previous.next to point to node after 19 (node 31).
+7. Clear / free the deleted node.</div>
+            <h4>15(c) Binary tree node</h4>
+            <ul>
+              <li>Contains a data element.</li>
+              <li>Contains two pointers: one to a left child and one to a right child.</li>
+            </ul>
+            <h4>15(d)(i) Resulting binary tree</h4>
+            <div class="logic">        17
+       /  \
+     11    23
+    /     /  \
+   5     19   37
+  /            /
+ 3            31</div>
+            <h4>15(d)(ii) Leaf nodes</h4>
+            <div class="logic">3, 19, 31</div>
+          </div>
+        </div>
+
+        <div class="question-card" data-search="16 string manipulation pseudocode passwords trace table">
+          <div class="qhead"><div class="qid">16. String manipulation</div><div class="marks">[15]</div></div>
+          <div class="question-text">(a) Correct the pseudocode for string-length validation. [2]
+(b) Complete the trace table. [5]
+(c) Construct the password algorithm. [8]</div>
+          <div class="row"><button class="toggle-btn" onclick="toggleAnswer(this)">Reveal answer</button></div>
+          <div class="answer">
+            <h4>16(a) Correct pseudocode</h4>
+            <div class="logic">input X
+loop while (lenString(X) &lt; 1) OR (lenString(X) &gt; 100)
+  output "The string’s length is out of range, please try again"
+  input X
+end loop</div>
+            <h4>16(b) Trace table</h4>
+            <div class="logic">J               C  X         Y  Z  R       S
+                1  MARGORIE  0  6  MARGOR  ROGRAM
+ROGRAM          2  SPOT      1  3  POT     TOP
+TOPROGRAM       3  EZEKIEL   2  3  EKI     IKE
+IKETOPROGRAM    4  LISA      0  2  LI      IL
+ILIKETOPROGRAM</div>
+            <h4>16(c) One valid password algorithm</h4>
+            <div class="logic">FAIL = true
+loop while FAIL
+  FAIL = false
+  output "Please enter a password that is at least 8 characters long with no consecutive repeated characters"
+  input PW
+  if lenString(PW) &lt; 8 then
+    output "Password is too short, try again"
+    FAIL = true
+  end if
+
+  if FAIL = false then
+    POS = 0
+    loop while POS &lt; lenString(PW) - 1
+      if subString(PW, POS, 1) = subString(PW, POS + 1, 1) then
+        FAIL = true
+        POS = lenString(PW) - 1
+        output "Password has repeated characters, try again"
+      end if
+      POS = POS + 1
+    end loop
+  end if
+
+  if FAIL = false then
+    output "Please re-enter your password"
+    input PW2
+    if PW != PW2 then
+      output "Your password re-entry does not match, try again"
+      FAIL = true
+    else
+      output "Your password is accepted"
+    end if
+  end if
+end loop</div>
+          </div>
+        </div>
+
+        <div class="note">
+          This version is designed for revision and classroom walkthrough. For printing, use the print button after revealing all answers.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="foot">Interactive question-and-answer reveal page for the attached IB Computer Science HL Paper 1 and markscheme.</div>
+
+  <script>
+    function toggleAnswer(button) {
+      const card = button.closest('.question-card');
+      const answer = card.querySelector('.answer');
+      answer.classList.toggle('visible');
+      button.textContent = answer.classList.contains('visible') ? 'Hide answer' : 'Reveal answer';
+    }
+
+    function revealAll(show) {
+      document.querySelectorAll('.question-card').forEach(card => {
+        const answer = card.querySelector('.answer');
+        const button = card.querySelector('.toggle-btn');
+        if (show) {
+          answer.classList.add('visible');
+          button.textContent = 'Hide answer';
+        } else {
+          answer.classList.remove('visible');
+          button.textContent = 'Reveal answer';
+        }
+      });
+    }
+
+    function filterQuestions() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      document.querySelectorAll('.question-card').forEach(card => {
+        const hay = (card.dataset.search + ' ' + card.innerText).toLowerCase();
+        card.classList.toggle('hidden-by-search', q !== '' && !hay.includes(q));
+      });
+    }
+  </script>
+</body>
+</html>
